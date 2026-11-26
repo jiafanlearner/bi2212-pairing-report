@@ -10,6 +10,33 @@ Restrepo 等将角分辨光电子能谱（ARPES）重建的单粒子谱输入自
 
 公开复现使用上游提交 `3b4212ae6434c0b8fb98bb0f9cd691b0e5e0355d` 中的 R99S10040 金参考和 R99S10041–R99S10057 共 17 条样品扫描。上游列出的 R99S10058 在该提交中缺失。OP80 和 70 K 沿用仓库标注；扫描头缺测温记录，并记载 UIC、R4000、21.2182 eV，论文薄膜方法则记载 Wisconsin、R2002、22 eV。这个差异限制了从扫描批次追溯到实际薄膜与温度的把握。[固定版本的作者仓库](https://github.com/Francisco-QED/Spin_fluctuations/tree/3b4212ae6434c0b8fb98bb0f9cd691b0e5e0355d)
 
+### 从原始扫描复算两个领先差
+
+下面的命令从作者仓库的原始扫描开始，重建响应，求四个通道的本征值，再计算仅用 $Q$ 强度约束时整个两参数族的最坏领先差。这是指定有限网格模型的双精度数值复算。使用 Git、64 位 Python 3.12 和下列固定版本的依赖。本轮使用 Python 3.12.6，命令中的 `python` 应指向同一环境。[依赖版本](requirements.txt)
+
+```sh
+git clone https://github.com/jiafanlearner/bi2212-pairing-report.git
+cd bi2212-pairing-report
+python -m pip install -r requirements.txt
+git -c core.autocrlf=false clone https://github.com/Francisco-QED/Spin_fluctuations.git data70
+git -C data70 -c core.autocrlf=false checkout --detach 3b4212ae6434c0b8fb98bb0f9cd691b0e5e0355d
+python -B reproduction/compare_grid.py
+python -B reproduction/kernels.py
+python -B reproduction/bounds.py
+```
+
+按顺序执行，确认上一步成功后再运行下一步。输入位于 `data70/`，程序核对 1 份金参考与 17 份样品扫描的 SHA-256。Git 命令保留扫描文本原有换行，以便在 Windows 上也能逐字节核对。各步的输出都在 `results70/`。
+
+| 程序 | 实际计算 | 输出 |
+|---|---|---|
+| [compare_grid.py](reproduction/compare_grid.py) | 调用扫描重建程序计算实频裸响应，并核对九个参考点 | `cache/chi0_70.npz` |
+| [kernels.py](reproduction/kernels.py) | 重建配对核，在中心及八个边界节点求四个偶频通道的谱顶和斜率，并计算有限动量箱的权重 | `kernels.json` |
+| [bounds.py](reproduction/bounds.py) | 在各节点比较 B₁g 与最强竞争通道，再对覆盖整个参数方形的八个三角形求最坏领先差的上下界 | `designs.json` |
+
+最后一步打印的 `Baseline gap` 应约为 **0.76253001**，`Q-only worst gap (lower, upper)` 的两端均约为 **0.29698311**，末位可能随数值库和平台略有变化。完整精度可在 `results70/designs.json` 的 `central_gap` 及 `designs → bins → Q_only → 0.05 → lower / upper` 查看。这里的 `0.05` 对应窄箱 $Q$ 强度相对参考值容许 ±5%，没有加入偏移箱强度比。
+
+扫描重建与通道投影沿用本轮原脚本。三个运行脚本沿用本轮数值算法，公开版调整了文件路径和诊断记录的读取，并在终端显示上述两项结果。参考文件含扫描散列、九个裸响应诊断点及用于核对的中心谱顶，两个领先差均由本次运行生成的谱顶和夹界计算。[扫描重建](reproduction/reproduce70.py) · [四通道投影](reproduction/channels70.py) · [输入散列和诊断参考值](reproduction/reference.json)
+
 ## 2. 70 K 的基准与最坏领先差
 
 采用作者代码中的泡图符号，固定 $U_0=U=0.670$ eV，使用 $129\times129\times183$ 的配对网格；每个偶频投影块保留 91 对频率。基准的四个谱顶如下。论文补表 1 所列 OP80 70 K 的 $\lambda_0=1.01$ 在这组输入和参数下尚未复现。论文式（6）与代码的泡图符号有整体差异；仅翻转这一步会改变后续响应，现有比较不足以将差异归因于论文笔误。

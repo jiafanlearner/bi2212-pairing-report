@@ -1,0 +1,130 @@
+{
+  "source_commit": "3b4212ae6434c0b8fb98bb0f9cd691b0e5e0355d",
+  "file_sha256": {
+    "R99S10040.txt": "c7d263246dc84218585e82be8228e303fc513f324f9a74b105c6fbd2d6aa8e8f",
+    "R99S10041.txt": "4f1cebf729eff2649e3341f27a77f3d0b12796120daf8fac9893ab46a9446690",
+    "R99S10042.txt": "4c2f58d0fc1b424678464285b347e27352417f6c9691bebb11b3c4a0f51c2f86",
+    "R99S10043.txt": "09654cb05db3d05b7b21829d1e3fb168b15c110638e51a90f95fb01deb87dac3",
+    "R99S10044.txt": "3334d2cddfaa74b3d1ce425e88eef5f7342d8d5bfee994fd831009298f2116a4",
+    "R99S10045.txt": "7e1ca2a291ad3021eec5419435bb7e52a8586acf60c15534cee32eb51c9c95c7",
+    "R99S10046.txt": "714538cd14106627fbeb6a2d7f802f0b9e2057d72bce627f2c7c0bcec2cebbb9",
+    "R99S10047.txt": "ddeec287c181eb183c37eea7c0be7fd15664ba757060e57720b4ee003aa7c59f",
+    "R99S10048.txt": "a971b895f78ff5243ed81f4319350577a05cd59df1743243e7e0a60ab21f8e6c",
+    "R99S10049.txt": "20dec043e8009fbb98a1e04dea384b419cb77cdeeaeeb99570a1c3976b91bb44",
+    "R99S10050.txt": "39d8fc5cd2e5ec6ecd17cca70806802cc679c56443beff641523fc3888d681db",
+    "R99S10051.txt": "b4617fec71dff877401c05cdf23fc83c06c41c4dd57cd18f583e63cabc727f7d",
+    "R99S10052.txt": "0a0027493de4b6834d1f63a21da8992c4abd9886ab9d195c2e580e8534631314",
+    "R99S10053.txt": "328a779bf82db47d483d692557b07138bd32f4058eb02eee44859ee78737d58c",
+    "R99S10054.txt": "a1bd518518ac58a8401427269a33d85a5e44db7ef3c0682725263f0d7bb53736",
+    "R99S10055.txt": "8a9260abcab4498d6c9a2eb7b149d1ee9d31865ff03fb7c92bd170d144f8d82c",
+    "R99S10056.txt": "d294abcd8183d801e49ce7e87ebcc4864bf36eb9b2996a62504da6744031e7fa",
+    "R99S10057.txt": "cb1c5b426f5e83529695c81e77810d6a14e61b01d3e99c11b47d9cc7a011f3ac"
+  },
+  "points": [
+    {
+      "qbins": [
+        0,
+        0
+      ],
+      "Omega_eV": 0.0,
+      "reconstructed_chi0": [
+        4.118696137143735,
+        0.0
+      ]
+    },
+    {
+      "qbins": [
+        0,
+        0
+      ],
+      "Omega_eV": 0.0379746835443038,
+      "reconstructed_chi0": [
+        3.8418841805530586,
+        0.6924382360051252
+      ]
+    },
+    {
+      "qbins": [
+        0,
+        0
+      ],
+      "Omega_eV": 0.15949367088607594,
+      "reconstructed_chi0": [
+        2.5365019832325775,
+        2.343520300314069
+      ]
+    },
+    {
+      "qbins": [
+        64,
+        64
+      ],
+      "Omega_eV": 0.0,
+      "reconstructed_chi0": [
+        1.326650226252316,
+        5.392619265677201e-18
+      ]
+    },
+    {
+      "qbins": [
+        64,
+        64
+      ],
+      "Omega_eV": 0.0379746835443038,
+      "reconstructed_chi0": [
+        1.4285794276125918,
+        0.10871788431795619
+      ]
+    },
+    {
+      "qbins": [
+        64,
+        64
+      ],
+      "Omega_eV": 0.15949367088607594,
+      "reconstructed_chi0": [
+        1.0437292291230273,
+        0.8562418480415839
+      ]
+    },
+    {
+      "qbins": [
+        19,
+        -6
+      ],
+      "Omega_eV": 0.0,
+      "reconstructed_chi0": [
+        2.3665129207895084,
+        -1.0946698636459098e-17
+      ]
+    },
+    {
+      "qbins": [
+        19,
+        -6
+      ],
+      "Omega_eV": 0.0379746835443038,
+      "reconstructed_chi0": [
+        2.4223477308372137,
+        0.296299592763918
+      ]
+    },
+    {
+      "qbins": [
+        19,
+        -6
+      ],
+      "Omega_eV": 0.15949367088607594,
+      "reconstructed_chi0": [
+        1.8802258087296058,
+        1.2298045792551089
+      ]
+    }
+  ],
+  "native_top": {
+    "A1g": 0.0516536967042673,
+    "A2g": 0.08031268370996025,
+    "B1g": 0.8428426930816959,
+    "B2g": 0.07810673148232763
+  }
+}
